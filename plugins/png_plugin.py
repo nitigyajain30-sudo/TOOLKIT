@@ -5,7 +5,7 @@ from PIL import Image
 
 def analyze_file(file_path):
 
-    print("\n--- PNG FILE ANALYSIS ---")
+    print("\n**** PNG FILE ANALYSIS ***")
 
     image = Image.open(file_path)
 

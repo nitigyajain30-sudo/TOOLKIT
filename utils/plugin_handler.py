@@ -1,8 +1,8 @@
 
-from plugins import png_plugin, wav_plugin
+from plugins import png_plugin
 
 
-def detect_plugin(file_path):
+def detect_fxn(file_path):
 
     file = open(file_path, "rb")
     file_header = file.read(12)
@@ -12,22 +12,26 @@ def detect_plugin(file_path):
     if file_header.startswith(b"\x89PNG\r\n\x1a\n"):
         return png_plugin
 
-    # Check if file is WAV
-    elif file_header.startswith(b"RIFF") and file_header[8:12] == b"WAVE":
-        return wav_plugin
-
     else:
         return None
 
 
-def load_plugin(file_path):
+def load(file_path):
 
-    plugin = detect_plugin(file_path)
+    plugin = detect_fxn(file_path)
 
     if plugin is not None:
         print("Plugin loaded:", plugin.__name__)
         return plugin
 
     else:
-        print("No plugin available for this file.")
+        print("No plugin")
         return None
+
+
+def runner(file_path):
+
+    plugin = load(file_path)
+
+    if plugin is not None:
+        plugin.analyze_file(file_path)
