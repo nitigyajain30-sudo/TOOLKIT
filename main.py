@@ -41,12 +41,14 @@ def file_detection():
 
     print("Size:", file_size, "bytes")
 
-
     plugin_handler.runner(file_path)
+
+    
 
 def digital_forensic_analysis():
 
     print("***** DIGITAL FORENSIC ANALYSIS ***")
+
 
     file_path = input("Enter file path: ").strip().strip('"')
 
@@ -61,8 +63,8 @@ def digital_forensic_analysis():
     created = datetime.fromtimestamp(os.path.getctime(file_path))
     modified = datetime.fromtimestamp(os.path.getmtime(file_path))
 
-    md5_hash = hashlib.md5()
-    sha256_hash = hashlib.sha256()
+    h1 = hashlib.md5()
+    h2 = hashlib.sha256()
 
     file = open(file_path, "rb")
 
@@ -72,8 +74,8 @@ def digital_forensic_analysis():
         if not data:
             break
 
-        md5_hash.update(data)
-        sha256_hash.update(data)
+        h1.update(data)
+        h2.update(data)
 
     file.close()
 
@@ -86,8 +88,9 @@ def digital_forensic_analysis():
     print("Created:", created)
 
     print("Last Modified:", modified)
-    print("MD5 Hash:", md5_hash.hexdigest())
-    print("SHA256 Hash:", sha256_hash.hexdigest())
+    print("MD5 Hash:", h1.hexdigest())
+    print("SHA256 Hash:", h2.hexdigest())
+
 
 
 
@@ -98,7 +101,7 @@ def main():
 
         print("\n**** INFOSEC TOOLKIT ****")
 
-        
+
         print("1. File Detection")
         print("2. Digital Forensic Analysis")
         print("3. Embed Data")
@@ -113,6 +116,7 @@ def main():
 
         elif choice == "2":
             digital_forensic_analysis()
+            print("wait")
 
     
 

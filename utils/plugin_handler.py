@@ -8,7 +8,7 @@ def detect_fxn(file_path):
     file_header = file.read(12)
     file.close()
 
-    # Check if file is PNG
+    # file png hai ki nhi ??
     if file_header.startswith(b"\x89PNG\r\n\x1a\n"):
         return png_plugin
 
