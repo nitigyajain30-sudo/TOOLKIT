@@ -43,7 +43,7 @@ def file_detection(file_path):
 
     print("Size:", file_size, "bytes")
     plugin_handler.load_plugin(file_path)
-    
+
 
 def digital_forensic_analysis(file_path):
 
@@ -111,10 +111,10 @@ def main():
             digital_forensic_analysis(file_path)
 
         elif choice == "2":
-           # embed_data()
+           
              print("--")
         elif choice == "3":
-            # extract_data()
+           
              print("--")
 
         elif choice == "4":
