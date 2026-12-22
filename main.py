@@ -7,7 +7,9 @@ from pathlib import Path
 from utils import plugin_handler
 
 
-def file_detection():
+def file_detection(file_path):
+
+    #"A:\Wallpaper\images.png"
 
 
 
@@ -15,7 +17,7 @@ def file_detection():
 
 
 
-    file_path = input("Enter file path: ").strip().strip('"')
+    
 
     if not os.path.exists(file_path):
        
@@ -40,25 +42,21 @@ def file_detection():
     print("Extension:", file_extension)
 
     print("Size:", file_size, "bytes")
+    plugin_handler.load_plugin(file_path)
+    
 
-    plugin_handler.runner(file_path)
+def digital_forensic_analysis(file_path):
 
     
 
-def digital_forensic_analysis():
 
-    print("***** DIGITAL FORENSIC ANALYSIS ***")
-
-
-    file_path = input("Enter file path: ").strip().strip('"')
+    
 
     if not os.path.isfile(file_path):
         print("Invalid path\n")
         return
 
-    file_name = os.path.basename(file_path)
-
-    file_size = os.path.getsize(file_path)
+    
 
     created = datetime.fromtimestamp(os.path.getctime(file_path))
     modified = datetime.fromtimestamp(os.path.getmtime(file_path))
@@ -82,14 +80,13 @@ def digital_forensic_analysis():
     print("\n--- FORENSIC REPORT ---")
 
 
-    print("Filename:", file_name)
-
-    print("File Size:", file_size, "bytes")
+    
     print("Created:", created)
 
     print("Last Modified:", modified)
     print("MD5 Hash:", h1.hexdigest())
     print("SHA256 Hash:", h2.hexdigest())
+
 
 
 
@@ -101,32 +98,26 @@ def main():
 
         print("\n**** INFOSEC TOOLKIT ****")
 
+        print("1. Analysis")
+        print("2. Embed Hidden Data")
+        print("3. Extract Hidden Data")
+        print("4. Exit")
 
-        print("1. File Detection")
-        print("2. Digital Forensic Analysis")
-        print("3. Embed Data")
-        print("4. Extract Data")
-        print("5. Perform all")
-        print("6. Exit")
-
-        choice = input("Enter your choice: ")
+        choice = input("\nEnter your choice: ")
 
         if choice == "1":
-            file_detection()
+            file_path = input("Enter file path: ").strip().strip('"')
+            file_detection(file_path)
+            digital_forensic_analysis(file_path)
 
         elif choice == "2":
-            digital_forensic_analysis()
-            print("wait")
+           # embed_data()
+             print("--")
+        elif choice == "3":
+            # extract_data()
+             print("--")
 
-    
-
-        elif choice == "5":
-            file_detection()
-            digital_forensic_analysis()
-            embed_data()
-            extract_data()
-
-        elif choice == "6":
+        elif choice == "4":
             print("Exiting Toolkit...")
             break
 
